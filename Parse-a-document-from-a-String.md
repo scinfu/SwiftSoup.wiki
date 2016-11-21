@@ -1,4 +1,3 @@
-## <a name="parse-document-from-string-palne"></a>Parsing and traversing a Document
 ###Problem
 You have HTML in a Swift String, and you want to parse that HTML to get at its contents, or to make sure it's well formed, or to modify it. The String may have come from user input, a file, or from the web.
 ###Solution
