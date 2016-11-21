@@ -1,7 +1,7 @@
 ##Problem
 You have a fragment of body HTML (e.g. `div` containing a couple of p tags; as opposed to a full HTML document) that you want to parse. Perhaps it was provided by a user submitting a comment, or editing the body of a page in a CMS.
 ##Solution
-Use the `SwiftSoup.parseBodyFragment(_ html : String) method`.
+Use the `SwiftSoup.parseBodyFragment(_ html : String)` method.
 
 ```swift
 let html: String = "<div><p>Lorem ipsum.</p>"
