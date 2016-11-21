@@ -6,7 +6,6 @@ let html = "<html><head><title>First parse</title></head>"
 		let doc: Document = try SwiftSoup.parse(html)
 		return try doc.text()
 ```
-[**See parsing a document from a string for more info**](#parse-document-from-string-palne)
 
 *   unclosed tags (e.g. `<p>Lorem <p>Ipsum` parses to `<p>Lorem</p> <p>Ipsum</p>`)
 *   implicit tags (e.g. a naked `<td>Table data</td>` is wrapped into a `<table><tr><td>...`)
