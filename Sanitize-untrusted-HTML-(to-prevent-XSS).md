@@ -3,11 +3,19 @@
 You want to allow untrusted users to supply HTML for output on your website (e.g. as comment submission). You need to clean this HTML to avoid [cross-site scripting](https://en.wikipedia.org/wiki/Cross-site_scripting) (XSS) attacks.
 ###Solution
 Use the SwiftSoup HTML `Cleaner` with a configuration specified by a `Whitelist`.
+
 ```swift
-let unsafe: String = "<p><a href='http://example.com/' onclick='stealCookies()'>Link</a></p>"
-let safe: String = try! SwiftSoup.clean(unsafe, Whitelist.basic())!
-// now: <p><a href="http://example.com/" rel="nofollow">Link</a></p>
+do{
+	let unsafe: String = "<p><a href='http://example.com/' onclick='stealCookies()'>Link</a></p>"
+	let safe: String = try SwiftSoup.clean(unsafe, Whitelist.basic())!
+	// now: <p><a href="http://example.com/" rel="nofollow">Link</a></p>
+}catch Exception.Error(let type, let message){
+	print(message)
+}catch{
+	print("error")
+}
 ```
+
 ###Discussion
 A cross-site scripting attack against your site can really ruin your day, not to mention your users'. Many sites avoid XSS attacks by not allowing HTML in user submitted content: they enforce plain text only, or use an alternative markup syntax like wiki-text or Markdown. These are seldom optimal solutions for the user, as they lower expressiveness, and force the user to learn a new syntax.
 
