@@ -4,9 +4,15 @@ You have a fragment of body HTML (e.g. `div` containing a couple of p tags; as o
 Use the `SwiftSoup.parseBodyFragment(_ html : String)` method.
 
 ```swift
-let html: String = "<div><p>Lorem ipsum.</p>"
-let doc: Document = try SwiftSoup.parseBodyFragment(html)
-let body: Element? = doc.body()
+do{
+   let html: String = "<div><p>Lorem ipsum.</p>"
+   let doc: Document = try SwiftSoup.parseBodyFragment(html)
+   let body: Element? = doc.body()
+}catch Exception.Error(let type, let message){
+	print(message)
+}catch{
+	print("error")
+}
 ```
 
 ##Description
