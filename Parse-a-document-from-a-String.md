@@ -4,11 +4,17 @@ You have HTML in a Swift String, and you want to parse that HTML to get at its c
 Use the static `SwiftSoup.parse(_ html : String)` method, or `SwiftSoup.parse(_ html : String, : baseUri: String)`.
 
 ```swift
-let html = "<html><head><title>First parse</title></head>"
-			+ "<body><p>Parsed HTML into a doc.</p></body></html>"
-		let doc: Document = try SwiftSoup.parse(html)
-		return try doc.text()
-```
+do{
+	let html = "<html><head><title>First parse</title></head>"
+				+ "<body><p>Parsed HTML into a doc.</p></body></html>"
+	let doc: Document = try SwiftSoup.parse(html)
+	return try doc.text()
+}catch Exception.Error(let type, let message)
+{
+	print("")
+}catch{
+	print("")
+}
 
 ###Description
 The `parse(_ html : String, : baseUri: String)` method parses the input HTML into a new `Document`. The base URI argument is used to resolve relative URLs into absolute URLs, and should be set to the URL where the document was fetched from. If that's not applicable, or if you know the HTML has a base element, you can use the `parse(_ html : String)` method.
