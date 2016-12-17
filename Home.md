@@ -1,10 +1,16 @@
 To parse a HTML document:
 
 ```swift
-let html = "<html><head><title>First parse</title></head>"
+do{
+   let html = "<html><head><title>First parse</title></head>"
 			+ "<body><p>Parsed HTML into a doc.</p></body></html>"
-		let doc: Document = try SwiftSoup.parse(html)
-		return try doc.text()
+   let doc: Document = try SwiftSoup.parse(html)
+   return try doc.text()
+}catch Exception.Error(let type, let message){
+	print(message)
+}catch{
+	print("error")
+}
 ```
 
 *   unclosed tags (e.g. `<p>Lorem <p>Ipsum` parses to `<p>Lorem</p> <p>Ipsum</p>`)
