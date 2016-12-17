@@ -4,14 +4,21 @@ You want to find or manipulate elements using a CSS or jquery-like selector synt
 Use the `Element.select(_ selector: String)` and `Elements.select(_ selector: String)` methods:
 
 ```swift
-let doc: Document = try SwiftSoup.parse("...");
-let links: Elements = try doc.select("a[href]"); // a with href
-let pngs: Elements = try doc.select("img[src$=.png]");
-// img with src ending .png
-let masthead: Element? = try doc.select("div.masthead").first();
-// div with class=masthead
-let resultLinks: Elements? = try doc.select("h3.r > a"); // direct a after h3
+do{
+	let doc: Document = try SwiftSoup.parse("...")
+	let links: Elements = try doc.select("a[href]") // a with href
+	let pngs: Elements = try doc.select("img[src$=.png]")
+	// img with src ending .png
+	let masthead: Element? = try doc.select("div.masthead").first()
+	// div with class=masthead
+	let resultLinks: Elements? = try doc.select("h3.r > a") // direct a after h3
+}catch Exception.Error(let type, let message){
+	print(message)
+}catch{
+	print("error")
+}
 ```
+
 ##Description
 SwifSoup elements support a [CSS](https://www.w3.org/TR/2009/PR-css3-selectors-20091215/) (or [jquery](http://jquery.com)) like selector syntax to find matching elements, that allows very powerful and robust queries.
 
