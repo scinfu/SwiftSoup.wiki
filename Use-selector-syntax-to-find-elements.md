@@ -13,7 +13,7 @@ let masthead: Element? = try doc.select("div.masthead").first();
 let resultLinks: Elements? = try doc.select("h3.r > a"); // direct a after h3
 ```
 ##Description
-jsoup elements support a [CSS](https://www.w3.org/TR/2009/PR-css3-selectors-20091215/) (or [jquery](http://jquery.com)) like selector syntax to find matching elements, that allows very powerful and robust queries.
+SwifSoup elements support a [CSS](https://www.w3.org/TR/2009/PR-css3-selectors-20091215/) (or [jquery](http://jquery.com)) like selector syntax to find matching elements, that allows very powerful and robust queries.
 
 The `select` method is available in a `Document`, `Element`, or in `Elements`. It is contextual, so you can filter by selecting from a specific element, or by chaining select calls.
 
