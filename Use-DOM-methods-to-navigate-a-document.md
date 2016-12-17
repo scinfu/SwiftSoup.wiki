@@ -5,11 +5,17 @@ You have a HTML document that you want to extract data from. You know generally 
 Use the DOM-like methods available after parsing HTML into a `Document`.
 
 ```swift
-let html: String = "<a id=1 href='?foo=bar&mid&lt=true'>One</a> <a id=2 href='?foo=bar&lt;qux&lg=1'>Two</a>";
-let els: Elements = try SwiftSoup.parse(html).select("a");
-for link: Element in els.array(){
-	let linkHref: String = try link.attr("href");
-	let linkText: String = try link.text();
+do{
+	let html: String = "<a id=1 href='?foo=bar&mid&lt=true'>One</a> <a id=2 href='?foo=bar&lt;qux&lg=1'>Two</a>"
+	let els: Elements = try SwiftSoup.parse(html).select("a")
+	for link: Element in els.array(){
+    	let linkHref: String = try link.attr("href")
+    	let linkText: String = try link.text()
+	}
+}catch Exception.Error(let type, let message){
+	print(message)
+}catch{
+	print("error")
 }
 ```
 ##Description
